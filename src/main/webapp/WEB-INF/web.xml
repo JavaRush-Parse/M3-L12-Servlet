@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee
+         http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
+         version="4.0">
+
+    <display-name>Servlet Example - Навчальний Проект</display-name>
+    <description>
+        Навчальний проект для вивчення Java Servlets.
+        Демонструє основні концепції: сервлети, фільтри, слухачі, сесії, cookies.
+    </description>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- CONTEXT PARAMETERS - Глобальні параметри застосунку             -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+
+    <context-param>
+        <param-name>applicationName</param-name>
+        <param-value>Servlet Example Application</param-value>
+    </context-param>
+
+    <context-param>
+        <param-name>version</param-name>
+        <param-value>1.0</param-value>
+    </context-param>
+
+    <context-param>
+        <param-name>environment</param-name>
+        <param-value>development</param-value>
+    </context-param>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- LISTENERS - Слухачі подій                                       -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+
+    <listener>
+        <listener-class>ua.com.javarush.gnew.AppEventListener</listener-class>
+    </listener>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- FILTERS - Фільтри                                               -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+
+    <filter>
+        <filter-name>LoggingFilter</filter-name>
+        <filter-class>ua.com.javarush.gnew.LoggingFilter</filter-class>
+        <init-param>
+            <param-name>enabled</param-name>
+            <param-value>true</param-value>
+        </init-param>
+    </filter>
+
+    <filter-mapping>
+        <filter-name>LoggingFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- SERVLETS - Сервлети та їх маппінг                               -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+
+    <!-- FirstServlet - Базовий приклад -->
+    <servlet>
+        <servlet-name>FirstServlet</servlet-name>
+        <servlet-class>ua.com.javarush.gnew.FirstServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>FirstServlet</servlet-name>
+        <url-pattern>/first</url-pattern>
+    </servlet-mapping>
+
+    <!-- ParametersServlet - Робота з параметрами -->
+    <servlet>
+        <servlet-name>ParametersServlet</servlet-name>
+        <servlet-class>ua.com.javarush.gnew.ParametersServlet</servlet-class>
+        <load-on-startup>2</load-on-startup>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>ParametersServlet</servlet-name>
+        <url-pattern>/parameters</url-pattern>
+    </servlet-mapping>
+
+    <!-- SessionServlet - Управління сесіями -->
+    <servlet>
+        <servlet-name>SessionServlet</servlet-name>
+        <servlet-class>ua.com.javarush.gnew.SessionServlet</servlet-class>
+        <load-on-startup>3</load-on-startup>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>SessionServlet</servlet-name>
+        <url-pattern>/session</url-pattern>
+    </servlet-mapping>
+
+    <!-- CookieServlet - Робота з cookies -->
+    <servlet>
+        <servlet-name>CookieServlet</servlet-name>
+        <servlet-class>ua.com.javarush.gnew.CookieServlet</servlet-class>
+        <load-on-startup>4</load-on-startup>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>CookieServlet</servlet-name>
+        <url-pattern>/cookies</url-pattern>
+    </servlet-mapping>
+
+    <!-- RequestDispatcherServlet - Forward та Include -->
+    <servlet>
+        <servlet-name>RequestDispatcherServlet</servlet-name>
+        <servlet-class>ua.com.javarush.gnew.RequestDispatcherServlet</servlet-class>
+        <load-on-startup>5</load-on-startup>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>RequestDispatcherServlet</servlet-name>
+        <url-pattern>/dispatcher</url-pattern>
+    </servlet-mapping>
+
+    <!-- DispatcherTargetServlet - Цільовий сервлет для диспетчера -->
+    <servlet>
+        <servlet-name>DispatcherTargetServlet</servlet-name>
+        <servlet-class>ua.com.javarush.gnew.DispatcherTargetServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>DispatcherTargetServlet</servlet-name>
+        <url-pattern>/dispatcher-target</url-pattern>
+    </servlet-mapping>
+
+    <!-- ServletContextServlet - Робота з контекстом -->
+    <servlet>
+        <servlet-name>ServletContextServlet</servlet-name>
+        <servlet-class>ua.com.javarush.gnew.ServletContextServlet</servlet-class>
+        <load-on-startup>6</load-on-startup>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>ServletContextServlet</servlet-name>
+        <url-pattern>/context</url-pattern>
+    </servlet-mapping>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- SESSION CONFIGURATION - Налаштування сесії                      -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+
+    <session-config>
+        <!-- Таймаут сесії в хвилинах -->
+        <session-timeout>30</session-timeout>
+        <cookie-config>
+            <name>JSESSIONID</name>
+            <http-only>true</http-only>
+            <!-- Для production встановіть secure=true при використанні HTTPS -->
+            <secure>false</secure>
+        </cookie-config>
+        <tracking-mode>COOKIE</tracking-mode>
+    </session-config>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- WELCOME FILES - Файли за замовчуванням                          -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+        <welcome-file>index.html</welcome-file>
+    </welcome-file-list>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- ERROR PAGES - Сторінки помилок                                  -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+
+    <error-page>
+        <error-code>404</error-code>
+        <location>/error-404.jsp</location>
+    </error-page>
+
+    <error-page>
+        <error-code>500</error-code>
+        <location>/error-500.jsp</location>
+    </error-page>
+
+</web-app>
